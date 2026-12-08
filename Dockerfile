@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM node:26.13.1-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc AS frontend
+FROM --platform=$BUILDPLATFORM node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS frontend
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm install --global "$(node -p 'require("./package.json").packageManager')" && npm ci
@@ -12,7 +12,7 @@ COPY scripts ./scripts
 COPY docs/licenses ./docs/licenses
 RUN npm run typecheck && npm run build
 
-FROM dunglas/frankenphp:1.14.0-php8.5.13-trixie@sha256:0b21a2960d1a2e146d283f1e3ee7ef64b3c27781e372f13457f1c41d2419be75 AS php-base
+FROM dunglas/frankenphp:1.14.1-php8.5.13-trixie@sha256:5d79780df5aabf790f6812481b2515a209a5a9a16d6a9515b7e727f3a1dc30f7 AS php-base
 RUN apt-get update && apt-get upgrade -y --no-install-recommends \
     && install-php-extensions pdo_pgsql pdo_sqlite intl zip pcntl \
     && rm -rf /var/lib/apt/lists/*
